@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Logo</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+}
+
+/* Outer gradient square */
+.logo{
+    width:220px;
+    height:220px;
+    border-radius:50px;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #fdf497 0%,
+        #fdf497 10%,
+        #fd5949 40%,
+        #d6249f 70%,
+        #285AEB 100%
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* White camera square outline */
+.camera{
+    width:120px;
+    height:120px;
+    border:12px solid #fff;
+    border-radius:35px;
+    position:relative;
+}
+
+/* Lens */
+.camera::before{
+    content:"";
+    width:45px;
+    height:45px;
+    border:12px solid #fff;
+    border-radius:50%;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* Flash dot */
+.camera::after{
+    content:"";
+    width:12px;
+    height:12px;
+    background:#fff;
+    border-radius:50%;
+    position:absolute;
+    top:15px;
+    right:15px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="logo">
+    <div class="camera"></div>
+</div>
+
+</body>
+</html>

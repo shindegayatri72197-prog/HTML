@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hollow Square Pattern</title>
+</head>
+<body>
+
+<pre id="output"></pre>
+
+<script>
+let n = 6;
+let pattern = "";
+
+for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= n; j++) {
+        if (i == 1 || i == n || j == 1 || j == n) {
+            pattern += "*";
+        } else {
+            pattern += " ";
+        }
+    }
+    pattern += "\n";
+}
+
+document.getElementById("output").textContent = pattern;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          body {
+      font-family: Arial, sans-serif;
+    }
+
+    #searchBar {
+      margin-bottom: 20px;
+      padding: 8px 12px;
+      width: 280px;
+      font-size: 16px;
+    }
+
+    #productContainer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .product {
+      border: 1px solid #cccccc;
+      padding: 15px;
+      border-radius: 8px;
+      width: 220px;
+      background: #fafafa;
+    }
+
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .product button {
+      margin-top: 10px;
+      padding: 6px 10px;
+      cursor: pointer;
+      background: #8721f3;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+    }
+   #lowHighBtn,
+   #
+   {
+
+   }
+    </style>
+</head>
+<body>
+    <h1>Amazon Lite</h1>
+    <input type="text" name="" id="searchBar" placeholder="Search Here....">
+    <div id="productContainer" class="productContainer"></div>
+    <button id="lowHighBtn">Low to High</button>
+    <button id="HighLowBtn">High to Low</button>
+    <script>
+        let container=document.getElementById("productContainer")
+        let search=document.getElementById("searchBar")
+
+        let product = [
+        {
+            pname:"Clothing",
+            cname:"cotton king",
+            price:8500,
+            img:"https://asset7.ckassets.com/blog/wp-content/uploads/sites/5/2022/11/Best-Mens-Formal-Wear-Brands-in-India.jpg"
+        },
+        {
+            pname:"Watch",
+            cname:"Titan",
+            price:5500,
+            img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJHP68DVZZZy5sODOxaxTS09XHjahEiFQk8Q&s"
+            
+        },
+        {
+            pname:"Shoes",
+            cname:"Bata",
+            price:4500,
+            img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT71rEHI8fZBjrmycFgEoso_65gPr0Wp1SOkA&shttps://tse1.mm.bing.net/th/id/OIP.lWZdxkwCtKYPagUi9vV7BAHaEo?pid=Api&P=0&h=180"
+        },
+        {
+            pname:"Perfume ",
+            cname:"Titanium",
+            price:2000,
+            img:"https://images.meesho.com/images/products/603906800/5x3rn_1080.webp"
+        }
+        ];
+        function display(list)
+        {
+            container.innerHTML="";
+            
+
+            list.forEach((product)=> {
+                let div=document.createElement("div")
+                div.className="product";
+                div.innerHTML=`
+                <img src="${product.img}" alt=""   />
+                <h3>${product.pname}</h3>
+                <p>${product.cname}</p>
+                <p><strong>${product.price}</strong></p>
+                <button onclick="">Buy Now</button> `        
+               ;
+               container.appendChild(div);
+        });
+    }
+        search.addEventListener("input",()=>
+        {
+            let searchval=search.value.toLowerCase();
+            let filtered=product.filter((pr)=>
+            {
+                return pr.pname.toLowerCase().includes(searchval)
+            
+        });
+        display(filtered)
+    });
+    document.getElementById("lowHighBtn").addEventListener("click", ()=>
+    {
+        let sortedProducts=[...product];
+        sortedProducts.sort((a,b)=>a.price-b.price);
+        display(sortedProducts);
+    });
+    document.getElementById("HighLowBtn").addEventListener("click", ()=>
+    {
+        let sortedProducts=[...product];
+        sortedProducts.sort((a,b)=>b.price-a.price);
+        display(sortedProducts);
+    });
+    display(product);
+    </script>
+</body>
+</html>

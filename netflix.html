@@ -1,0 +1,279 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Clone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 10%;
+}
+
+.logo{
+    color:#E50914;
+    font-size:3rem;
+    font-weight:bold;
+}
+
+.signin-btn{
+    background:#E50914;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.hero-content{
+    text-align:center;
+    margin-top:150px;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    max-width:800px;
+    margin:auto;
+}
+
+.hero-content h2{
+    margin:20px 0;
+    font-weight:400;
+}
+
+.hero-content p{
+    margin-bottom:20px;
+}
+
+.email-box{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.email-box input{
+    width:350px;
+    padding:15px;
+    font-size:16px;
+    border:none;
+    border-radius:4px;
+}
+
+.email-box button{
+    background:#E50914;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    font-size:18px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+/* FEATURES */
+.feature{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:50px;
+    padding:80px 10%;
+    border-top:8px solid #222;
+}
+
+.feature img{
+    width:450px;
+    max-width:100%;
+    border-radius:10px;
+}
+
+.feature-text h2{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.feature-text p{
+    font-size:1.3rem;
+}
+
+.reverse{
+    flex-direction:row-reverse;
+}
+
+/* FAQ */
+.faq{
+    border-top:8px solid #222;
+    padding:70px 10%;
+}
+
+.faq h2{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:30px;
+}
+
+details{
+    background:#2d2d2d;
+    padding:20px;
+    margin:10px auto;
+    max-width:900px;
+    cursor:pointer;
+}
+
+summary{
+    font-size:1.4rem;
+}
+
+details p{
+    margin-top:15px;
+    color:#ddd;
+}
+
+/* FOOTER */
+footer{
+    border-top:8px solid #222;
+    padding:50px 10%;
+    color:#aaa;
+}
+
+.footer-links{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.footer-links a{
+    color:#aaa;
+    text-decoration:none;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+    .feature{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .footer-links{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .email-box input{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <nav>
+        <div class="logo">NETFLIX</div>
+        <button class="signin-btn">Sign In</button>
+    </nav>
+
+    <div class="hero-content">
+        <h1>Unlimited movies, TV shows and more</h1>
+        <h2>Watch anywhere. Cancel anytime.</h2>
+        <p>Ready to watch? Enter your email to create or restart your membership.</p>
+
+        <div class="email-box">
+            <input type="email" placeholder="Email address">
+            <button>Get Started ></button>
+        </div>
+    </div>
+</header>
+
+<section class="feature">
+    <div class="feature-text">
+        <h2>Enjoy on your TV</h2>
+        <p>Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV and more.</p>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=800&q=80" alt="">
+</section>
+
+<section class="feature reverse">
+    <div class="feature-text">
+        <h2>Download your shows to watch offline</h2>
+        <p>Save your favourites easily and always have something to watch.</p>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="">
+</section>
+
+<section class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+        <summary>What is Netflix?</summary>
+        <p>Netflix is a streaming service that offers movies, TV shows and more.</p>
+    </details>
+
+    <details>
+        <summary>How much does Netflix cost?</summary>
+        <p>Plans vary depending on your region and subscription type.</p>
+    </details>
+
+    <details>
+        <summary>Where can I watch?</summary>
+        <p>You can watch on phones, tablets, laptops, smart TVs and gaming consoles.</p>
+    </details>
+
+    <details>
+        <summary>Can I cancel anytime?</summary>
+        <p>Yes, there are no contracts and you can cancel anytime.</p>
+    </details>
+</section>
+
+<footer>
+    <p>Questions? Contact us.</p>
+
+    <div class="footer-links">
+        <a href="#">FAQ</a>
+        <a href="#">Help Center</a>
+        <a href="#">Account</a>
+        <a href="#">Media Center</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Jobs</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms of Use</a>
+    </div>
+</footer>
+
+</body>
+</html>
+```
